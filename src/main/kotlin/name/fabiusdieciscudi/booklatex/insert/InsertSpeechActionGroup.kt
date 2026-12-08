@@ -38,19 +38,26 @@ class InsertSpeechActionGroup : ActionGroup() {
         val definitions = event?.let { speakers(it) } ?: return AnAction.EMPTY_ARRAY
         return definitions.map { InsertSpeechAction(it) }.toTypedArray()
     }
-
-    private fun speakers(event: AnActionEvent): List<DialogueDefinition> {
-        val project = event.project ?: return emptyList()
-        return runReadAction { DialogueDefinitions.getInstance(project).definitions() }
-            .values
-            .sortedWith(compareBy({ it.speaker }, { it.command }))
-    }
 }
+
+/**
+ * The speakers the book defines, in the order the menus list them: here and in
+ * Mark As. Empty while the project is being indexed.
+ */
+internal fun speakers(event: AnActionEvent): List<DialogueDefinition> {
+    val project = event.project ?: return emptyList()
+    return runReadAction { DialogueDefinitions.getInstance(project).definitions() }
+        .values
+        .sortedWith(compareBy({ it.speaker }, { it.command }))
+}
+
+/** How the menus show a speaker: the name, then the command. */
+internal fun DialogueDefinition.menuText(): String = BookLatexBundle.message("popup.speaker.item", speaker, command)
 
 /** Inserts `\sjm{}`, caret between the braces. */
 private class InsertSpeechAction(
     private val definition: DialogueDefinition,
-) : AnAction(BookLatexBundle.message("popup.speaker.item", definition.speaker, definition.command)) {
+) : AnAction(definition.menuText()) {
 
     override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 

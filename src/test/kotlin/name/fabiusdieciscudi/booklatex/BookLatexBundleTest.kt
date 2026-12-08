@@ -67,6 +67,7 @@ class BookLatexBundleTest {
         "action.BookLaTeX.ReloadDialogueDefinitions.description",
         "group.BookLaTeX.MarkAs.text",
         "group.BookLaTeX.MarkAs.Languages.text",
+        "group.BookLaTeX.MarkAs.Speech.text",
         "language.nameEntry",
         "action.BookLaTeX.MarkAs.Suppressed.text",
         "action.BookLaTeX.MarkAs.Alternate.text",

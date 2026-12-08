@@ -18,6 +18,8 @@ import com.intellij.psi.PsiDocumentManager
 import name.fabiusdieciscudi.booklatex.BookLatexBundle
 import name.fabiusdieciscudi.booklatex.comment.COMMENT_COMMAND_NAME
 import name.fabiusdieciscudi.booklatex.insert.isLatexEditor
+import name.fabiusdieciscudi.booklatex.insert.menuText
+import name.fabiusdieciscudi.booklatex.insert.speakers
 import name.fabiusdieciscudi.booklatex.markers.ALTERNATE_COMMAND_NAME
 import name.fabiusdieciscudi.booklatex.markers.Languages
 import name.fabiusdieciscudi.booklatex.markers.MarkerSpecs
@@ -54,7 +56,8 @@ class MarkAsMenuGroup : DefaultActionGroup() {
  *
  * The two kinds of entry are built two ways. Suppressed and Alternate are
  * registered in plugin.xml, and take their text from the bundle by id; the
- * languages are built by [MarkAsLanguageActionGroup], and are given theirs.
+ * languages are built by [MarkAsLanguageActionGroup] and the speakers by
+ * [MarkAsSpeechActionGroup], and are given theirs.
  */
 open class MarkAsAction : AnAction {
 
@@ -192,4 +195,27 @@ class MarkAsLanguageActionGroup : ActionGroup() {
     override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
     override fun getChildren(event: AnActionEvent?): Array<AnAction> = entries
+}
+
+/**
+ * Mark As | Speech: one entry per speaker the book defines, as in Insert |
+ * Speech, but for words already written: `Vieni qui.` becomes
+ * `\sjm{Vieni qui.}`.
+ *
+ * Built when the menu opens, since the speakers are the book's and not the
+ * plugin's. Hidden while there are none, as while the project is being indexed.
+ */
+class MarkAsSpeechActionGroup : ActionGroup() {
+
+    override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
+
+    override fun update(event: AnActionEvent) {
+        event.presentation.isEnabledAndVisible = isLatexEditor(event) && speakers(event).isNotEmpty()
+        event.presentation.isPopupGroup = true
+    }
+
+    override fun getChildren(event: AnActionEvent?): Array<AnAction> =
+        event?.let { speakers(it) }.orEmpty()
+            .map { MarkAsAction(it.command, it.menuText()) }
+            .toTypedArray()
 }

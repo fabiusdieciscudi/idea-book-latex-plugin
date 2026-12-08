@@ -275,6 +275,12 @@ guillemet back, this time with a name in front of it.
 Choose *Keep « as text*, or press Escape, and the character stays as you typed
 it. Inside a `%` comment the list does not appear at all.
 
+### Marking text as speech
+
+**Select the words**, right-click, and choose the speaker under *Mark As |
+Speech*: `Vieni qui.` becomes `\sjm{Vieni qui.}`. Leave any guillemets out of the
+selection and delete them, since the command brings its own.
+
 ### When the preamble changes
 
 The speakers are read once and kept, because they change far less often than
@@ -378,7 +384,8 @@ every selection is wrapped at once, and a single undo takes them all back.
 
 **Unmark As** does the opposite, from the caret rather than from a selection:
 with nothing selected, it lists the commands of *Mark As* the caret is inside,
-innermost first, and the one chosen goes, leaving what it held. In
+innermost first, and the one chosen goes, leaving what it held. Those under
+*Speech* are not among them. In
 `\newspapername{\englishname{FOO}}`, with the caret in `FOO`, it offers
 *English name* and then *Newspaper*. A command that owned its lines takes away
 the `%` saving put after it, which would otherwise join the text to the next

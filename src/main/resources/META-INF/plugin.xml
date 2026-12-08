@@ -196,6 +196,9 @@
                     class="name.fabiusdieciscudi.booklatex.mark.MarkAsNewspaperAction"/>
             <action id="BookLaTeX.MarkAs.Note"
                     class="name.fabiusdieciscudi.booklatex.mark.MarkAsNoteAction"/>
+            <group id="BookLaTeX.MarkAs.Speech"
+                   class="name.fabiusdieciscudi.booklatex.mark.MarkAsSpeechActionGroup"
+                   popup="true"/>
             <action id="BookLaTeX.MarkAs.StraightQuotation"
                     class="name.fabiusdieciscudi.booklatex.mark.MarkAsStraightQuotationAction"/>
             <action id="BookLaTeX.MarkAs.Suppressed"
